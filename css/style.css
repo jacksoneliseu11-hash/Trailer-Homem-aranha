@@ -1,0 +1,551 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700&display=swap');
+
+/* ─── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; } /* Lenis cuida do scroll suave */
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ─── HEADER ──────────────────────────────────────────────── */
+#main-header {
+    position: fixed;
+    top: 0; width: 100%; height: 120px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+.logo { font-family: 'Bebas Neue'; font-size: 1.8rem; letter-spacing: 2px; }
+.red  { color: #e50914; }
+
+/* ─── HERO ────────────────────────────────────────────────── */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.video-container { position: absolute; inset: 0; z-index: 0; }
+.video-container video { width: 100%; height: 100%; object-fit: cover; }
+.video-overlay { position: absolute; inset: 0; background: #00000085; }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.tagline {
+    display: block;
+    color: #e50914;
+    font-family: 'Bebas Neue';
+    letter-spacing: 8px;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+.hero-content h1 {
+    font-family: 'Bebas Neue';
+    font-size: clamp(5rem, 14vw, 10rem);
+    line-height: 0.88;
+    letter-spacing: 4px;
+}
+.hero-description {
+    margin-top: 18px;
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+.btn-main-center {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 44px;
+    background: #e50914;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Bebas Neue';
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    transition: background 0.25s, transform 0.2s;
+}
+.btn-main-center:hover { background: #b0060f; transform: scale(1.04); }
+
+/* ─── JOURNEY SECTION ─────────────────────────────────────── */
+/*
+   600vh = 6 × 100vh  →  cada filme ocupa ~100vh de scroll
+*/
+.journey-section {
+    height: 600vh;
+    position: relative;
+    background: #000;
+}
+
+/* Container sticky: fica fixo enquanto o usuário scrolla os 600vh */
+.journey-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Título decorativo ao fundo */
+.section-title {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue';
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.08);
+    white-space: nowrap;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ─── WEB PATH (centro) ───────────────────────────────────── */
+.web-path-wrapper {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 200px;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+.web-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+/* Trilha revelada: começa invisível, é revelada pelo JS via stroke-dashoffset */
+#spider-trail {
+    stroke-dasharray: 2000;   /* JS vai calcular o valor real */
+    stroke-dashoffset: 2000;
+}
+
+/* ─── ARANHA ──────────────────────────────────────────────── */
+.spider-el {
+    position: absolute;
+    top: 0;
+    /* centralizamos via margin para não conflitar com os transforms do GSAP */
+    left: calc(50% - 70px);
+    margin-top: -18px;
+    z-index: 10;
+    filter: drop-shadow(0 0 9px rgba(218, 0, 0, 0.9));
+   
+    will-change: transform;
+}
+
+/* ─── FILMS WRAPPER ───────────────────────────────────────── */
+.films-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Cada card ocupa o container inteiro e é absolutamente posicionado */
+.film-item {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    /* poster | espaço central para a aranha | info */
+    grid-template-columns: 1fr 220px 1fr;
+    align-items: center;
+    padding: 0 6%;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+/* O primeiro card começa visível (JS confirma) */
+.film-item[data-index="0"] { opacity: 1; }
+
+/* Coluna do meio: só faz espaço para a teia */
+.film-spacer { width: 220px; }
+
+/* ─── POSTER ──────────────────────────────────────────────── */
+.film-poster {
+    position: relative;
+    width: min(260px, 38vw);
+    margin-left: auto;
+    margin-right: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+        0 0 60px rgba(229,9,20,0.25),
+        0 40px 80px rgba(0,0,0,0.85);
+    transform: perspective(900px) rotateY(6deg);
+    transition: transform 0.4s;
+}
+.film-poster:hover { transform: perspective(900px) rotateY(0deg) scale(1.02); }
+
+.film-poster img {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 55vh, 430px);
+    object-fit: cover;
+}
+
+/* Brilho vermelho sutil na borda inferior do poster */
+.poster-glow {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 35%;
+    background: linear-gradient(to top, rgba(229,9,20,0.18), transparent);
+    pointer-events: none;
+}
+
+/* ─── INFO ────────────────────────────────────────────────── */
+.film-info {
+    max-width: 400px;
+    margin-right: auto;
+    margin-left: 30px;
+}
+.film-year {
+    display: block;
+    font-family: 'Bebas Neue';
+    font-size: 1rem;
+    color: #e50914;
+    letter-spacing: 5px;
+    margin-bottom: 6px;
+}
+.film-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+.film-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 28px;
+}
+.film-tag {
+    display: inline-block;
+    padding: 5px 16px;
+    border: 1px solid rgba(229,9,20,0.5);
+    color: #e50914;
+    font-family: 'Bebas Neue';
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* ─── SEÇÕES NOVAS (base) ─────────────────────────────────────────── */
+.sp-section {
+    position: relative;
+    background: #000;
+    padding: 120px 6%;
+    overflow: hidden;
+}
+.sp-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.sp-label {
+    display: block;
+    font-family: 'Bebas Neue';
+    color: #e50914;
+    letter-spacing: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+.sp-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+}
+
+/* ─── CINE CARD ───────────────────────────────────────────────────── */
+.cine-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: box-shadow 0.4s;
+    box-shadow: 0 0 0px rgba(229,9,20,0);
+}
+.cine-card:hover {
+    box-shadow: 0 0 40px rgba(229,9,20,0.5), 0 20px 60px rgba(0,0,0,0.9);
+}
+.cine-card--large {
+    width: 100%;
+    max-width: 460px;
+}
+.cine-img-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.cine-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    pointer-events: none;
+    border-radius: 12px;
+}
+.cine-img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 12px;
+     object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+.cine-card--large .cine-img { height: 420px; }
+.cine-card:hover .cine-img  { transform: scale(1.07); }
+
+.cine-glitch {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(229,9,20,0.03) 2px,
+        rgba(229,9,20,0.03) 4px
+    );
+    transition: opacity 0.2s;
+    mix-blend-mode: screen;
+}
+.cine-card:hover .cine-glitch {
+    opacity: 1;
+    animation: glitch-anim 0.6s steps(2) infinite;
+}
+@keyframes glitch-anim {
+    0%   { clip-path: inset(20% 0 60% 0); transform: translateX(-3px); }
+    20%  { clip-path: inset(50% 0 20% 0); transform: translateX( 3px); }
+    40%  { clip-path: inset(10% 0 70% 0); transform: translateX(-2px); }
+    60%  { clip-path: inset(70% 0  5% 0); transform: translateX( 2px); }
+    80%  { clip-path: inset(35% 0 40% 0); transform: translateX(-3px); }
+    100% { clip-path: inset(60% 0 15% 0); transform: translateX(  0px); }
+}
+.cine-info { padding: 16px 4px 0; }
+.cine-info h3 {
+    font-family: 'Bebas Neue';
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+.cine-info p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+}
+
+
+/* ─── TWO COLUMNS ─────────────────────────────────────────────────── */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+.two-col--reverse .col-img { order: -1; }
+.col-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+/* ─── STATS ───────────────────────────────────────────────────────── */
+.stats-row { display: flex; gap: 40px; }
+.stat-item { display: flex; flex-direction: column; }
+.stat-num {
+    font-family: 'Bebas Neue';
+    font-size: 3.5rem;
+    color: #e50914;
+    line-height: 1;
+}
+.stat-label {
+    font-family: 'Bebas Neue';
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+}
+
+/* ─── PETER PARKER ────────────────────────────────────────────────── */
+.peter-quote {
+    font-family: 'Bebas Neue';
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: #e50914;
+    line-height: 1.2;
+    margin-bottom: 24px !important;
+    letter-spacing: 1px;
+}
+.tags-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ─── CURIOSIDADES ────────────────────────────────────────────────── */
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+.fact-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.3s, background 0.3s;
+}
+.fact-card:hover {
+    border-color: rgba(229,9,20,0.4);
+    background: rgba(229,9,20,0.04);
+}
+.fact-num {
+    display: block;
+    font-family: 'Bebas Neue';
+    font-size: 2.5rem;
+    color: rgba(229,9,20,0.4);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+}
+.fact-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+}
+
+#main-header {
+    justify-content: space-between; /* empurra um pro cada lado */
+}
+
+.marvel-logo {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVO
+   ═══════════════════════════════════════════════════════════ */
+
+.apple-footer {
+    padding: 60px 40px;
+    text-align: center;
+    color: #333;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+}
+
+/* --- TABLETS --- */
+@media (max-width: 1024px) {
+    .facts-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .two-col--reverse .col-img { order: 0; }
+    .col-img { display: flex; justify-content: center; }
+    .cine-card--large { max-width: 100%; width: 100%; }
+
+     /*LOGO*/
+    .marvel-logo {
+   
+    margin-top: -45px;
+    margin-right: -65px;
+    }
+    .marvel-logo {
+    width: 250px;   /* largura */
+    height: auto;   /* altura proporcional automática */
+}
+
+    .logo {
+        margin-top: -40px;
+    }
+
+  .cine-card--large .cine-img {
+    height: 500px;
+    object-position: center 35%;
+}
+
+.film-item {
+    grid-template-columns: 1fr 220px 1fr;
+}
+.film-spacer { display: block; }
+.web-path-wrapper { display: block; }
+.spider-el { display: block; }
+
+}
+
+/* --- CELULARES --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+
+    .film-item {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        justify-items: center;
+        padding: 80px 5% 20px;
+        gap: 24px;
+        align-content: center;
+    }
+    .film-spacer { display: none; }
+    .web-path-wrapper { display: none; }
+    .film-poster { width: 160px; margin: 0 auto; transform: none; }
+    .film-poster img { height: 240px; }
+    .film-info { text-align: center; margin: 0 auto; }
+    .film-title { font-size: 3rem; }
+
+    /* Multiverso e Tom Holland */
+    .two-col { grid-template-columns: 1fr; gap: 24px; }
+    .two-col--reverse .col-img { order: 0; }
+    .col-img { width: 100%; display: flex; justify-content: center; }
+    .cine-card--large { max-width: 100%; width: 100%; }
+    .cine-card--large .cine-img { height: 320px; }
+
+    /* Curiosidades */
+    .facts-grid { grid-template-columns: 13fr; gap: 16px; }
+
+    /*LOGO*/
+    .marvel-logo {
+    margin-right: -48px;
+    margin-top: -40px;
+    }
+
+    .logo {
+        margin-top: -40px;
+    }
+
+
+    /* Hero */
+    .hero-content h1 { font-size: 3rem; }
+    .tagline { font-size: 0.75rem; letter-spacing: 4px; }
+    .hero-description { font-size: 0.85rem; padding: 0 1rem; }
+    .btn-main-center { padding: 12px 28px; font-size: 1.1rem; }
+
+/*fixo*/
+    #main-header {
+    position: fixed;
+    top: 0;
+}
+
+}

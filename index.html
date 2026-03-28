@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homem-aranha</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+   
+    <header id="main-header">
+        <div data-aos="fade-down" data-aos-duration="1500" class="logo">Homem-<span class="red">Aranha</span></div>
+        <img src="assets/logo-marvel-studio.png" alt="Marvel Studios" class="marvel-logo"
+     data-aos="fade-down" data-aos-duration="1500">
+    </header>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="hero">
+        <div class="video-container">
+            <video autoplay muted loop playsinline>
+                <source src="assets/Homem-Aranha： Um Novo Dia ｜ Trailer Oficial Dublado [PlulyWs1kS4].mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <span data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="2000"class="tagline">MULTIVERSO CINEMATOGRÁFICO</span>
+
+            <h1 data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1200">UM NOVO DIA</h1>
+
+            <p data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="2000" class="hero-description">O trailer do herói mais icônico da Marvel, já está disponível. O filme estreia nos cinemas em 31 de julho.</p>
+
+           <a data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1500"href="https://www.youtube.com/watch?v=PlulyWs1kS4" target="_blank" class="btn-main-center">ASSISTIR TRAILER</a>
+        </div>
+    </section>
+    
+
+    <!-- ░░ JORNADA ░░ -->
+    <section class="journey-section">
+        <div class="journey-container">
+
+            <!-- Título flutuante -->
+            <h2 class="section-title">CARTOGRAFIA CRONOLÓGICA</h2>
+
+            <!-- Aranha + Teia (centro) -->
+            <div class="web-path-wrapper">
+                <!-- SVG que define o caminho em onda -->
+                <svg class="web-svg" viewBox="0 0 200 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <path id="spider-path"
+      d="M100,0 L100,900" 
+      fill="none"
+      stroke="rgba(255,255,255,0.25)"
+      stroke-width="1.2"
+      stroke-dasharray="6 6"/>
+
+<path id="spider-trail"
+      d="M100,0 L100,900" 
+      fill="none"
+      stroke="rgba(255,255,255,0.7)"
+      stroke-width="1.5"/>
+                </svg>
+
+               <div class="spider-el" id="spider-container">
+    </div>
+ <!-- Aranha placeholder (troque por imagem 3D se quiser) -->
+                   <div class="spider-el" id="spider">
+                  <img src="assets/aranha2.png" alt="Spider-Man" style="width: 150px; height: auto; display: block;object-fit: cover; border-radius: 50%;">
+                  
+                        <!-- Fio de teia saindo do topo -->
+                        <line x1="18" y1="0" x2="18" y2="8" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                
+                </div>
+            </div>
+
+            <!-- Cards dos filmes (empilhados) -->
+            <div class="films-wrapper">
+
+                <div class="film-item" data-index="0">
+                    <div class="film-poster">
+                        <img src="assets/Captain_America_Civil_War_poster.png" alt="Civil War">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2016</span>
+                        <h3 class="film-title">CIVIL WAR</h3>
+                        <p class="film-desc">Peter Parker faz seu debut no MCU quando Tony Stark o recruta para a batalha mais épica entre heróis. O nascimento de um novo capítulo começa aqui.</p>
+                        <span class="film-tag">ESTREIA NO MCU</span>
+                    </div>
+                </div>
+
+                <div class="film-item" data-index="1">
+                    <div class="film-poster">
+                        <img src="assets/Homem-Aranha-De-Volta-ao-Lar.png" alt="De Volta ao Lar">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2017</span>
+                        <h3 class="film-title">DE VOLTA AO LAR</h3>
+                        <p class="film-desc">Peter equilibra a vida escolar com ser super-herói. Seu primeiro solo no MCU revela um jovem determinado a provar seu valor sem a armadura de Tony.</p>
+                        <span class="film-tag">PRIMEIRO SOLO</span>
+                    </div>
+                </div>
+
+                <div class="film-item" data-index="2">
+                    <div class="film-poster">
+                        <img src="assets/Avengers_Infinity_War.jpg" alt="Infinity War">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2018</span>
+                        <h3 class="film-title">INFINITY WAR</h3>
+                        <p class="film-desc">A cena mais devastadora do MCU. Peter luta até o último segundo contra Thanos — e sua despedida entre os braços de Tony quebrou corações em todo o mundo.</p>
+                        <span class="film-tag">O SNAP</span>
+                    </div>
+                </div>
+
+                <div class="film-item" data-index="3">
+                    <div class="film-poster">
+                        <img src="assets/Avengers_Endgame.jpg" alt="Endgame">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2019</span>
+                        <h3 class="film-title">ENDGAME</h3>
+                        <p class="film-desc">Cinco anos depois, o Homem-Aranha retorna. A batalha final reúne todos os heróis num confronto que definiria o destino de todo o universo para sempre.</p>
+                        <span class="film-tag">O RETORNO</span>
+                    </div>
+                </div>
+
+                <div class="film-item" data-index="4">
+                    <div class="film-poster">
+                        <img src="assets/Spider-man-far-from-home-poster.jpg" alt="Far From Home">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2019</span>
+                        <h3 class="film-title">FAR FROM HOME</h3>
+                        <p class="film-desc">Em viagem pela Europa, Peter enfrenta novas ameaças e o peso de ser o próximo Tony Stark. Sua identidade jamais esteve tão à beira do colapso.</p>
+                        <span class="film-tag">PÓS-ENDGAME</span>
+                    </div>
+                </div>
+
+                <div class="film-item" data-index="5">
+                    <div class="film-poster">
+                        <img src="assets/Spider-Man_No_Way_Home_poster.jpg" alt="No Way Home">
+                        <div class="poster-glow"></div>
+                    </div>
+                    <div class="film-spacer"></div>
+                    <div class="film-info">
+                        <span class="film-year">2021</span>
+                        <h3 class="film-title">NO WAY HOME</h3>
+                        <p class="film-desc">O multiverso se abre. Todos os vilões, todos os universos, todos os Homens-Aranha. O maior evento da era Marvel encerra uma trilogia inesquecível.</p>
+                        <span class="film-tag">O MULTIVERSO</span>
+                    </div>
+                </div>
+                <div class="film-item" data-index="6" style="opacity:0; pointer-events:none;"></div>
+
+            </div><!-- /films-wrapper -->
+        </div><!-- /journey-container -->
+    </section>
+
+    
+
+<!-- ░░ seçao nova ░░ -->
+
+<section class="sp-section">
+    <div class="sp-content">
+        
+        <div class="two-col">
+            <div class="col-text">
+                <span class="sp-label">CONCEITO</span>
+                <h2 class="sp-title">O <span class="red">MULTIVERSO</span></h2>
+                <p>Onde todas as realidades colidem. Uma fenda no espaço-tempo que trouxe heróis e vilões de todas as eras do cinema para um único destino.</p>
+            </div>
+            <div class="col-img">
+                <div class="cine-card cine-card--large">
+                    <div class="cine-img-wrap">
+                        <img src="assets/multiverse.jpg" alt="Multiverso" class="cine-img">
+                        <div class="cine-glitch"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br><br><br>
+
+        <div class="two-col two-col--reverse">
+            <div class="col-text">
+                <span class="sp-label">O HERÓI</span>
+                <h2 class="sp-title">TOM <span class="red">HOLLAND</span></h2>
+                <p class="peter-quote">"Ser o Homem-Aranha mudou minha vida para sempre."</p>
+                <p>O ator britânico que trouxe Peter Parker de volta à vida no UCM. Tom Holland estreou no papel em 2016 e se tornou o Homem-Aranha mais jovem e aclamado do cinema.</p>
+            </div>
+            <div class="col-img">
+                <div class="cine-card cine-card--large">
+                    <div class="cine-img-wrap">
+                        <img src="assets/TOM.jpg" alt="Peter Parker" class="cine-img">
+                        <div class="cine-glitch"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ░░ CURIOSIDADES ░░ -->
+<section class="sp-section" id="facts">
+    <div class="sp-content">
+        <span class="sp-label">VOCÊ SABIA?</span>
+        <h2 class="sp-title">CURIOSI<span class="red">DADES</span></h2>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <span class="fact-num">01</span>
+                <p>Tom Holland fez o teste para Homem-Aranha sem saber que era para o MCU.</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-num">02</span>
+                <p>No Way Home arrecadou mais de US$ 1,9 bilhão nas bilheterias mundiais.</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-num">03</span>
+                <p>O traje do MCU tem mais de 500 funcionalidades diferentes, segundo Tony Stark.</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-num">04</span>
+                <p>Tom Holland foi escolhido para o papel em 2015, aos 19 anos, após um processo seletivo secreto que avaliou mais de 1.500 atores ao redor do mundo.</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-num">05</span>
+                <p>Tom Holland é o único Homem-Aranha a estrear em filmes de outros heróis antes do próprio solo.</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-num">06</span>
+                <p>O Homem-Aranha consegue carregar até 10 toneladas e se mover a mais de 400 km/h nas teias.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="apple-footer">
+        <p>© 2026 Spider-man brand new days</p>
+    </footer>
+  
+<script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/MotionPathPlugin.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/script.js"></script>
+      <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
